@@ -27,7 +27,10 @@ jobs:
           mkdir -p package
           unzip -o UDC2500-Android-Only-Cloud-Build-JVM17-FIX.zip -d package
           unzip -o package/UDC2500Simulator-Android-Project.zip -d .
-
+          
+      - name: Show Kotlin error context
+        run: |
+          nl -ba UDC2500Simulator/app/src/main/java/com/example/udc2500sim/MainActivity.kt | sed -n '70,82p'
       - name: Install Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
         with:
