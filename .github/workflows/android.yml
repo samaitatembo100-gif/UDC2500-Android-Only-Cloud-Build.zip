@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'UDC2500-Android-Only-Cloud-Build.zip'
+      - 'UDC2500-Android-Only-Cloud-Build-JVM17-FIX.zip'
       - '.github/workflows/android.yml'
 
 jobs:
@@ -25,7 +25,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir -p package
-          unzip -o UDC2500-Android-Only-Cloud-Build.zip -d package
+          unzip -o UDC2500-Android-Only-Cloud-Build-JVM17-FIX.zip -d package
           unzip -o package/UDC2500Simulator-Android-Project.zip -d .
 
       - name: Install Gradle 8.9
